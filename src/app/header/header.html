@@ -1,0 +1,25 @@
+<nav class="navbar">
+    <h1>ShopMe</h1>
+    <div class="search-bar">
+        <input type="text" id="searchInput"  [(ngModel)]="searchText" (input)="onSearchChange()"   placeholder="Search products..." />
+    </div>
+    <ul>
+        <li>
+            <a routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" routerLink="/">Home</a>
+        </li>
+        <li>
+            <a routerLinkActive="active" routerLink="/cart">Cart</a>
+        </li>
+        <li>
+            <a routerLinkActive="active" routerLink="/about">About</a>
+        </li>
+        <li>
+            <a routerLinkActive="active" routerLink="/contact">Contact</a>
+        </li>
+        
+            <li><button id="themeToggle" class="theme-btn" (click)="toggleTheme()">
+                {{ isDarkMode ? '☀️ Light Mode' : '🌙 Dark Mode' }}
+            </button></li>
+    </ul>
+</nav>
+

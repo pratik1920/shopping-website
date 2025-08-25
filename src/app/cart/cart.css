@@ -1,0 +1,135 @@
+/* Cart Container */
+.cart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+}
+
+/* Products Section */
+.cart-products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+}
+
+/* Product Card */
+.product-card {
+  width: 280px;
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Product Image */
+.product-img {
+  width: 220px;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.05);
+}
+
+/* Product Details */
+.product-details {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.product-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.product-category {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 5px;
+}
+
+.product-price {
+  font-size: 20px;
+  color: #007bff;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.product-rating {
+  font-size: 15px;
+  color: #ff9800;
+  margin-bottom: 10px;
+}
+
+/* Buttons */
+.add-to-cart-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 15px;
+  font-size: 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Total Cost Section */
+.total-cost {
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 25px;
+  color: #222;
+}
+
+/* Empty Cart Message */
+.empty-cart {
+  font-size: 18px;
+  color: #555;
+  margin-top: 40px;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .cart-products {
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .product-card {
+    width: 220px;
+    padding: 10px;
+  }
+
+  .product-img {
+    width: 180px;
+    height: 140px;
+  }
+
+  .total-cost {
+    font-size: 18px;
+  }
+}

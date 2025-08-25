@@ -1,0 +1,46 @@
+.contact-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 25px;
+  background-color: var(--card-bg, #ffffff);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  text-align: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Heading styles */
+.contact-container h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: var(--text-color, #333);
+}
+
+.contact-info p {
+  font-size: 18px;
+  margin: 15px 0;
+}
+
+.contact-info a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.2s ease-in-out;
+}
+
+.contact-info a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* ⭐ ADDED: Light Theme Variables */
+:host-context(.light-theme) {
+  --card-bg: #ffffff;
+  --text-color: #222;
+}
+
+/* ⭐ ADDED: Dark Theme Variables */
+:host-context(.dark-theme) {
+  --card-bg: #1e1e1e;
+  --text-color: #eaeaea;
+}

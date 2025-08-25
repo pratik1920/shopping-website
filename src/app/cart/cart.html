@@ -1,0 +1,52 @@
+<!-- <div *ngIf="productList.length > 0; else emptyCart">
+    <div *ngFor="let i of productList">
+        <div class="product-card">
+            <img src="{{ i.thumbnail }}" alt="{{ i.title }}" class="product-img" />
+
+            <div class="product-details">
+                <h3 class="product-title">{{ i.title }}</h3>
+                <p class="product-category">{{ i.category | titlecase }}</p>
+                <p class="product-price">₹{{ i.price }}</p>
+                <p class="product-rating">⭐ {{ i.rating }}/5</p>
+                <button class="add-to-cart-btn" (click)="remove(i)">Remove</button>
+                <button class="add-to-cart-btn" (click)="remove(i)">Checkout</button>
+
+            </div>
+
+             <button class="add-to-cart-btn" (click)="getProductData(i)">Add to Cart</button> 
+
+
+        </div>
+        
+    </div>
+    <h2>Total cost={{totalCost}}</h2>
+</div>
+<ng-template #emptyCart>
+    <p>Your cart is empty 🛒</p>
+</ng-template> -->
+
+
+<div class="cart-container" *ngIf="productList.length > 0; else emptyCart">
+  
+  <div class="cart-products">
+    <div *ngFor="let i of productList" class="product-card">
+      <img src="{{ i.thumbnail }}" alt="{{ i.title }}" class="product-img" />
+
+      <div class="product-details">
+        <h3 class="product-title">{{ i.title }}</h3>
+        <p class="product-category">{{ i.category | titlecase }}</p>
+        <p class="product-price">₹{{ i.price }}</p>
+        <p class="product-rating">⭐ {{ i.rating }}/5</p>
+
+        <button class="add-to-cart-btn" (click)="remove(i)">Remove</button>
+        <button class="add-to-cart-btn" (click)="remove(i)">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="total-cost">Total Cost: ₹{{ totalCost }}</h2>
+</div>
+
+<ng-template #emptyCart>
+  <p class="empty-cart" style="text-align: center;font-size: 40px;font-weight: bold;margin-top: 100px;">Your cart is empty 🛒</p>
+</ng-template>

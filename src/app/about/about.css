@@ -1,0 +1,71 @@
+.about-container {
+  max-width: 800px; /* Reduced width for better readability */
+  margin: 30px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  text-align: center;
+  color: var(--heading-color);
+  margin-bottom: 15px;
+}
+
+h2 {
+  margin-top: 25px;
+  color: var(--subheading-color);
+}
+
+/* ✅ Force vertical, compact lists */
+.feature-list,
+.tech-list {
+  list-style-type: disc;
+  padding-left: 25px; 
+  /* Adds indentation */
+  margin: 12px 0;
+  display: block;
+  max-width: 600px; /* ✅ Restrict width so list doesn't stretch */
+}
+
+/* ✅ Better spacing between list items */
+.feature-list li,
+.tech-list li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+  display: list-item;
+  word-wrap: break-word; /*Prevents overflow*/
+  width: 600px;
+}
+
+/* ✅ Style nested Light/Dark theme bullets separately */
+.feature-list li ul {
+  list-style-type: circle;
+  padding-left: 20px;
+  margin-top: 6px;
+  
+}
+
+.feature-list li ul li {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+/* Light & Dark Theme Support */
+:host-context(.light-theme) {
+  --bg-color: #f9f9ff;
+  --text-color: #222;
+  --heading-color: #0056b3;
+  --subheading-color: #007bff;
+}
+
+:host-context(.dark-theme) {
+  --bg-color: #1e1e1e;
+  --text-color: #eaeaea;
+  --heading-color: #66b2ff;
+  --subheading-color: #3399ff;
+}
