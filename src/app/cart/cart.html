@@ -37,7 +37,7 @@
         <p class="product-category">{{ i.category | titlecase }}</p>
         <p class="product-price">₹{{ i.price }}</p>
         <p class="product-rating">⭐ {{ i.rating }}/5</p>
-
+        <p class="product-title">{{counter[i.id]}}</p>
         <button class="add-to-cart-btn" (click)="remove(i)">Remove</button>
         <button class="add-to-cart-btn" (click)="remove(i)">Checkout</button>
       </div>

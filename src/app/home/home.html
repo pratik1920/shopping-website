@@ -1,22 +1,35 @@
-
+<div class="row">
+  <div class="col-3">
+    <div class="list-group">
+      <a routerLink="/" [queryParams]="{category: 'all'} " class=" list-group-item list-group-item-action">
+        {{'All'}}</a>
+      <a *ngFor="let c of categories" routerLink="/" [queryParams]="{category: c}"
+        class="list-group-item list-group-item-action" [class.active]="category===c">
+        {{ c | titlecase }}
+      </a>
+    </div>
+  </div>
+</div>
 <div>
   <section class="products-container" id="productsContainer">
-    
-      
-      <div *ngFor="let i of productList">
+
+
+
+    <!-- <div *ngFor="let i of productList"> -->
+    <div *ngFor="let i of filteredProduct">
       <div class="product-card">
-      <img src="{{ i.thumbnail }}" alt="{{ i.title }}" class="product-img" />
-
-      <div class="product-details">
-        <h3 class="product-title">{{ i.title }}</h3>
-        <p class="product-category">{{ i.category | titlecase }}</p>
-        <p class="product-price">₹{{ i.price }}</p>
-        <p class="product-rating">⭐ {{ i.rating }}/5</p>
+        <img src="{{ i.thumbnail }}" alt="{{ i.title }}" class="product-img" />
+        <div class="product-details">
+          <h3 class="product-title">{{ i.title }}</h3>
+          <p class="product-category">{{ i.category | titlecase }}</p>
+          <p class="product-price">₹{{ i.price }}</p>
+          <p class="product-rating">⭐ {{ i.rating }}/5</p>
+          <p class="product-title">{{count[i.id]}}</p>
+          <button class="add-to-cart-btn" (click)="add(i)" *ngIf="count[i.id]==0">Add to Cart</button>
+          <div class="cart-controls">
+            <button class="minus" (click)="dec(i)" *ngIf="count[i.id]!=0">-</button>
+            <button class="plus" (click)="inc(i)" *ngIf="count[i.id]!=0">+</button>
+          </div>
+        </div>
       </div>
-
-      <button class="add-to-cart-btn" (click)="add(i)">Add to Cart</button>
-       <!-- <button class="add-to-cart-btn" [routerLink]="['cart',{name:i}]">Add to Cart</button> -->
     </div>
-    </div>
-
-

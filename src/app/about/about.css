@@ -1,5 +1,10 @@
+*{
+  overflow-x: hidden;
+  
+}
 .about-container {
-  max-width: 800px; /* Reduced width for better readability */
+  /* max-width: 800px;  */
+  /* Reduced width for better readability */
   margin: 30px auto;
   padding: 20px;
   font-family: Arial, sans-serif;
@@ -9,7 +14,9 @@
   border-radius: 10px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
-
+ul{
+  width: auto;
+}
 h1 {
   text-align: center;
   color: var(--heading-color);
@@ -24,12 +31,14 @@ h2 {
 /* ✅ Force vertical, compact lists */
 .feature-list,
 .tech-list {
+
   list-style-type: disc;
   padding-left: 25px; 
   /* Adds indentation */
   margin: 12px 0;
   display: block;
-  max-width: 600px; /* ✅ Restrict width so list doesn't stretch */
+  max-width: 600px;
+   /* ✅ Restrict width so list doesn't stretch */
 }
 
 /* ✅ Better spacing between list items */
@@ -38,12 +47,16 @@ h2 {
   margin-bottom: 8px;
   line-height: 1.5;
   display: list-item;
+  overflow-wrap: break-word;
   word-wrap: break-word; /*Prevents overflow*/
-  width: 600px;
+  
+  max-width: 100%;        /* ⭐ NEW — Prevent text from getting cut off */
+    white-space: normal;    /* ⭐ NEW — Always wrap text on smaller screens */
 }
 
 /* ✅ Style nested Light/Dark theme bullets separately */
 .feature-list li ul {
+  
   list-style-type: circle;
   padding-left: 20px;
   margin-top: 6px;

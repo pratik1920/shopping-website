@@ -42,5 +42,9 @@ export class Header {
   onSearchChange() {                                  // ⭐ ADDED
     this.searchService.updateSearch(this.searchText);
   }
+   closeMenu() {
+    const checkbox = document.getElementById('input1') as HTMLInputElement;
+    if (checkbox) checkbox.checked = false;
+  }
 
 }

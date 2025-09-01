@@ -1,25 +1,30 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
 <nav class="navbar">
     <h1>ShopMe</h1>
     <div class="search-bar">
         <input type="text" id="searchInput"  [(ngModel)]="searchText" (input)="onSearchChange()"   placeholder="Search products..." />
     </div>
-    <ul>
+    <input type="checkbox" id="input1" hidden>
+    <label for="input1" class="label1"><i class="fa fa-bars"></i></label>
+    <ul class="items">
         <li>
-            <a routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" routerLink="/">Home</a>
+            <a routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" routerLink="/" (click)="closeMenu()">Home</a>
         </li>
         <li>
-            <a routerLinkActive="active" routerLink="/cart">Cart</a>
+            <a routerLinkActive="active" routerLink="/cart" (click)="closeMenu()">Cart</a>
         </li>
         <li>
-            <a routerLinkActive="active" routerLink="/about">About</a>
+            <a routerLinkActive="active" routerLink="/about" (click)="closeMenu()">About</a>
         </li>
         <li>
-            <a routerLinkActive="active" routerLink="/contact">Contact</a>
+            <a routerLinkActive="active" routerLink="/contact" (click)="closeMenu()">Contact</a>
         </li>
         
             <li><button id="themeToggle" class="theme-btn" (click)="toggleTheme()">
                 {{ isDarkMode ? '☀️ Light Mode' : '🌙 Dark Mode' }}
             </button></li>
+        
     </ul>
+    
 </nav>
-

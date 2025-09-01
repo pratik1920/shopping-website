@@ -4,36 +4,49 @@
   padding: 0;
   box-sizing: border-box;
   font-family: Arial, sans-serif;
+  
+
 }
-nav{
-    /* display: flex;
+h1{
+  font-size: 26px;
+}
+nav {
+  /* display: flex;
     justify-content: space-between;
     margin-left: 10px;
     margin-right: 10px; */
-    display: flex;
+  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 20px;
+  padding: 20px 20px;
   background-color: #3498db;
   color: white;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
-
+  overflow-x: hidden;
+  
 }
+
 .dark-theme .navbar {
   background-color: #333;
 }
-ul{
-    display: flex;
-    list-style-type:none ;
-    width: 400px;
-    justify-content: space-between;
+
+ul {
+  display: flex;
+  list-style-type: none;
+  width: 400px;
+  justify-content: space-between;
+  transition: width 0.3s ease; 
+  /* ⭐ CHANGED — smooth resize */
 }
-ul li a{
-    text-decoration: none;
+
+ul li a {
+  text-decoration: none;
 }
+
 .logo {
-    
-  font-size: 24px;
+
+  font-size: 30px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -44,24 +57,40 @@ ul li a{
   border-radius: 6px;
   border: none;
   outline: none;
-  width: 450px;
+  width: 110%;
+  margin: 0% 0% 0% 2px;
   font-size: 16px;
 }
+
+
+
 .active {
-    background-color: #0d406d;  /* A slightly darker blue than the navbar */
-    color: white !important;    /* Make text white for better contrast */
-    padding: 4px 6px;          /* Add spacing for better button look */
-    border-radius: 6px;         /* Rounded corners */
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); /* Subtle shadow */
-    transition: all 0.3s ease;  /* Smooth hover effect */
+  background-color: #0d406d;
+  /* A slightly darker blue than the navbar */
+  color: white !important;
+  /* Make text white for better contrast */
+  padding: 6px 8px;
+  /* Add spacing for better button look */
+  border-radius: 6px;
+  /* Rounded corners */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  /* Subtle shadow */
+  transition: all 0.3s ease;
+  /* Smooth hover effect */
 }
+.dark-theme .active{
+  background-color: #1f1f1f;
+}
+
 .dark-theme .theme-btn {
   background-color: #444;
   color: white;
 }
+
 .dark-theme .theme-btn:hover {
   background-color: #555;
 }
+
 .theme-btn {
   padding: 2px 15px;
   background-color: white;
@@ -72,9 +101,11 @@ ul li a{
   font-weight: bold;
   transition: all 0.3s ease-in-out;
 }
+
 .theme-btn:hover {
   background-color: #ddd;
 }
+
 body.light-theme {
   background-color: #f4f8ff;
   color: #222;
@@ -85,13 +116,16 @@ body.dark-theme {
   background-color: #1f1f1f;
   color: #f5f5f5;
 }
+
 .dark-theme .navbar {
   background-color: #333;
 }
+
 .dark-theme .theme-btn {
   background-color: #444;
   color: white;
 }
+
 .dark-theme .theme-btn:hover {
   background-color: #555;
 }
@@ -161,6 +195,19 @@ body.dark-theme .add-to-cart-btn {
 body.dark-theme .add-to-cart-btn:hover {
   background-color: #666;
 }
+body.dark-theme .list-group-item.active{
+  background-color: #444;
+  box-shadow: 0 4px 10px rgba(17, 19, 21, 0.3);
+}
+body.dark-theme .list-group-item:hover {
+  background-color: #666;
+  color: wheat;
+}
+body.dark-theme .list-group-item{
+  color: #fff;
+}
+
+body.dark-theme
 
 body.dark-theme .search-bar input {
   background-color: #333;
@@ -175,4 +222,105 @@ body.dark-theme .theme-btn {
 
 body.dark-theme .theme-btn:hover {
   background-color: #666;
+}
+
+.label1 i {
+  display: none;
+}
+body.light-theme .plus {
+  background-color: #007bff;
+  color: white;
+}
+
+body.light-theme .plus:hover {
+  background-color: #0056b3;
+}
+body.dark-theme .plus {
+  background-color: #444;
+  color: white;
+}
+
+body.dark-theme .plus:hover {
+  background-color: #666;
+}
+
+body.light-theme .minus {
+  background-color: #007bff;
+  color: white;
+}
+
+body.light-theme .minus:hover {
+  background-color: #0056b3;
+}
+body.dark-theme .minus {
+  background-color: #444;
+  color: white;
+}
+
+body.dark-theme .minus:hover {
+  background-color: #666;
+}
+
+body.dark-theme ul.items li a {
+  color: #fff; /* 🌙 Menu text color in dark mode */
+}
+
+@media(max-width:800px) {
+  nav{
+    padding: 15px 10px;
+  }
+
+   h1{
+  font-size: 20px;
+
+}
+.search-bar {
+  display: flex;              /* Make parent flex */
+  justify-content: center;    /* Centers horizontally */
+}
+.search-bar input {
+  
+  justify-content: center;
+  padding: 8px 0px;
+  width: 75%;
+  font-size: 16px;
+  margin: 0 auto;
+}
+  .items {
+    display: none;
+  }
+  
+  .label1 i {
+    display: block;
+    font-size: 20px;
+    border: 2px solid rgb(46, 28, 233);
+    border-radius: 6px;
+    padding: 6px;
+    float: right;
+    margin: 2px;
+  }
+  #input1:checked~.items{
+    /* display: block; */
+     display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;  
+   width: 100%;  
+  }
+  ul.items li {
+    text-align: center; /* ⭐ CHANGED */
+    margin: 2px 0; /* ⭐ CHANGED */
+  }
+
+
+  ul.items li a,
+  .theme-btn {
+    font-size: 14px; /* ⭐ CHANGED */
+    padding: 8px 12px; /* ⭐ CHANGED */
+     width: 100%;  
+    
+    /* ⭐ CHANGED */
+    display: inline-block; /* ⭐ CHANGED */
+  }
+
+  
 }
